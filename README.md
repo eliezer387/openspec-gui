@@ -26,12 +26,12 @@ The repository ships with a bundled sample OpenSpec repo under [`sample/openspec
 - An active change: `add-remember-me` (with proposal, design, tasks, and a spec delta).
 - An archived change: `add-dark-mode`.
 
-To load it, **drag the `sample/openspec` folder** into the app or use **"Elegir carpeta"** and select that directory.
+To load it, **drag the `sample/openspec` folder** into the app or use **"Choose folder"** and select that directory.
 
 ## Prerequisites
 
 - [Node.js](https://nodejs.org) 18+ and npm.
-- A modern browser with the [File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API) (Chrome, Edge, or Opera) for the **"Elegir carpeta"** button. **Drag & drop** works in all modern browsers, including Firefox and Safari.
+- A modern browser with the [File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API) (Chrome, Edge, or Opera) for the **"Choose folder"** button. **Drag & drop** works in all modern browsers, including Firefox and Safari.
 
 ## Installation
 
@@ -49,14 +49,14 @@ npm run dev
 
 Then open the URL printed in the terminal (by default `http://localhost:5173`).
 
-1. Click **"Elegir carpeta"** and select your `openspec/` directory, or drag & drop it onto the page.
+1. Click **"Choose folder"** and select your `openspec/` directory, or drag & drop it onto the page.
 2. Use the sidebar to browse specs, active changes, and archived changes.
 3. Click **Auto-refresh** to toggle live reloading of the opened folder.
 4. Type in the search box to find specs, changes, or tasks.
 5. Use the theme toggle in the header to switch between light and dark mode.
 6. Use the language toggle in the header to switch between **Español** and **English**.
 
-### Browser support for "Elegir carpeta"
+### Browser support for "Choose folder"
 
 The file picker relies on the File System Access API and is only available in Chromium-based browsers. On other browsers the button is disabled and **drag & drop** is the supported way to load a folder. Folders loaded by drag & drop are read once (no auto-refresh).
 
