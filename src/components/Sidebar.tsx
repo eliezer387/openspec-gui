@@ -1,6 +1,7 @@
 import { Archive, ChevronDown, ChevronRight, FileText, FolderOpen, GitBranch, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { Change, Selection } from '../types'
+import { useI18n } from '../i18n'
 import { CopyButton } from './CopyButton'
 
 export function Sidebar({
@@ -18,6 +19,7 @@ export function Sidebar({
   onQuery: (q: string) => void
   onSelect: (s: Selection) => void
 }) {
+  const { t } = useI18n()
   const [archivedOpen, setArchivedOpen] = useState(false)
   const [activeOpen, setActiveOpen] = useState(true)
   const [specsOpen, setSpecsOpen] = useState(true)
@@ -48,7 +50,7 @@ export function Sidebar({
             type="search"
             value={query}
             onChange={(e) => onQuery(e.target.value)}
-            placeholder="Buscar specs, cambios, tareas…"
+            placeholder={t('sidebar.search')}
             className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-8 pr-3 text-sm outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
         </div>
@@ -65,7 +67,7 @@ export function Sidebar({
           }`}
         >
           <FileText size={15} className="shrink-0" />
-          project.md
+          {t('sidebar.project')}
         </button>
 
         <div>
@@ -76,7 +78,7 @@ export function Sidebar({
           >
             {specsOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
             <FolderOpen size={13} />
-            Specs
+            {t('sidebar.specs')}
             <span className="ml-auto text-[0.65rem] text-slate-400">{specs.length}</span>
           </button>
           {specsOpen && (
@@ -108,7 +110,7 @@ export function Sidebar({
           >
             {activeOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
             <GitBranch size={13} />
-            Cambios
+            {t('sidebar.changes')}
             <span className="ml-auto text-[0.65rem] text-slate-400">{active.length}</span>
           </button>
           {activeOpen && (
@@ -123,12 +125,12 @@ export function Sidebar({
                     <span className="truncate">{change.name}</span>
                   </button>
                   <span className="shrink-0 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
-                    <CopyButton text={change.name} title="Copiar nombre" />
+                    <CopyButton text={change.name} title={t('copy.name')} />
                   </span>
                 </li>
               ))}
               {active.length === 0 && (
-                <li className="px-2 py-1 text-xs italic text-slate-400">Sin cambios activos</li>
+                <li className="px-2 py-1 text-xs italic text-slate-400">{t('sidebar.noActiveChanges')}</li>
               )}
             </ul>
           )}
@@ -143,7 +145,7 @@ export function Sidebar({
             >
               {archivedOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
               <Archive size={13} />
-              Archivados
+              {t('sidebar.archived')}
               <span className="ml-auto text-[0.65rem] text-slate-400">{archived.length}</span>
             </button>
             {archivedOpen && (
@@ -161,7 +163,7 @@ export function Sidebar({
                       </span>
                     </button>
                     <span className="shrink-0 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
-                      <CopyButton text={change.name} title="Copiar nombre" />
+                      <CopyButton text={change.name} title={t('copy.name')} />
                     </span>
                   </li>
                 ))}

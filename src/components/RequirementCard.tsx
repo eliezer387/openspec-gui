@@ -1,10 +1,12 @@
 import { ChevronDown, ChevronRight, FlaskConical } from 'lucide-react'
 import { useState } from 'react'
 import type { Requirement, Scenario, ScenarioStep } from '../types'
+import { useI18n } from '../i18n'
 import { KeywordBadge, StepBadge } from './badges'
 import { Markdown } from './Markdown'
 
 export function ScenarioBlock({ scenario }: { scenario: Scenario }) {
+  const { t } = useI18n()
   const [open, setOpen] = useState(true)
   return (
     <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50/60 dark:border-slate-700 dark:bg-slate-800/40">
@@ -16,12 +18,14 @@ export function ScenarioBlock({ scenario }: { scenario: Scenario }) {
         {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
         <FlaskConical size={14} className="text-violet-500" />
         <span className="truncate">{scenario.name}</span>
-        <span className="ml-auto shrink-0 text-xs text-slate-400">{scenario.steps.length} pasos</span>
+        <span className="ml-auto shrink-0 text-xs text-slate-400">
+          {t('scenario.stepsCount', { count: scenario.steps.length })}
+        </span>
       </button>
       {open && (
         <ul className="space-y-1.5 px-3 pb-3">
           {scenario.steps.length === 0 && (
-            <li className="text-xs italic text-slate-400">Sin pasos estructurados</li>
+            <li className="text-xs italic text-slate-400">{t('scenario.noSteps')}</li>
           )}
           {scenario.steps.map((step, i) => (
             <ScenarioStepRow key={i} step={step} />

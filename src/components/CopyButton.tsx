@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Check, Copy } from 'lucide-react'
+import { useI18n } from '../i18n'
 
 export function CopyButton({
   text,
-  title = 'Copiar',
+  title,
   className = '',
 }: {
   text: string
   title?: string
   className?: string
 }) {
+  const { t } = useI18n()
+  const label = title ?? t('copy.copy')
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -48,8 +51,8 @@ export function CopyButton({
     <button
       type="button"
       onClick={copy}
-      title={title}
-      aria-label={title}
+      title={label}
+      aria-label={label}
       className={`inline-flex items-center rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-700 dark:hover:text-slate-200 ${className}`}
     >
       {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}

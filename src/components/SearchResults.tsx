@@ -1,6 +1,8 @@
 import { FileDiff, FileText, GitBranch, ListChecks, Package, Search } from 'lucide-react'
 import type { SearchResult } from '../lib/search'
 import type { Selection } from '../types'
+import { useI18n } from '../i18n'
+import type { MessageKey } from '../i18n/messages'
 
 const KIND_ICON = {
   project: FileText,
@@ -12,14 +14,14 @@ const KIND_ICON = {
   delta: FileDiff,
 } as const
 
-const KIND_LABEL: Record<SearchResult['kind'], string> = {
-  project: 'project.md',
-  spec: 'Spec',
-  requirement: 'Requisito',
-  scenario: 'Escenario',
-  change: 'Change',
-  task: 'Tarea',
-  delta: 'Delta',
+const KIND_LABEL_KEY: Record<SearchResult['kind'], MessageKey> = {
+  project: 'search.kind.project',
+  spec: 'search.kind.spec',
+  requirement: 'search.kind.requirement',
+  scenario: 'search.kind.scenario',
+  change: 'search.kind.change',
+  task: 'search.kind.task',
+  delta: 'search.kind.delta',
 }
 
 export function SearchResults({
@@ -31,21 +33,22 @@ export function SearchResults({
   results: SearchResult[]
   onSelect: (selection: Selection) => void
 }) {
+  const { t } = useI18n()
   return (
     <div className="mx-auto max-w-3xl space-y-3">
       <header>
         <h1 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-slate-100">
           <Search size={18} />
-          Resultados para “{query}”
+          {t('search.resultsFor', { query })}
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          {results.length} resultado{results.length === 1 ? '' : 's'}
+          {t('search.count', { count: results.length })}
         </p>
       </header>
 
       {results.length === 0 && (
         <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-400 dark:border-slate-700">
-          Sin coincidencias. Prueba con otros términos.
+          {t('search.empty')}
         </div>
       )}
 
@@ -64,7 +67,7 @@ export function SearchResults({
                 {result.title}
               </span>
               <span className="ml-auto shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                {KIND_LABEL[result.kind]}
+                {t(KIND_LABEL_KEY[result.kind])}
               </span>
             </div>
             <p className="mt-1.5 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">

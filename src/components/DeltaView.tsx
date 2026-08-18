@@ -1,5 +1,6 @@
 import { FileDiff } from 'lucide-react'
 import type { DeltaSpec } from '../types'
+import { useI18n } from '../i18n'
 import { DeltaBadge } from './badges'
 import { RequirementCard } from './RequirementCard'
 
@@ -10,6 +11,7 @@ export function DeltaView({
   delta: DeltaSpec
   highlight?: boolean
 }) {
+  const { t } = useI18n()
   return (
     <section
       id={`delta-${delta.capability}`}
@@ -26,18 +28,18 @@ export function DeltaView({
       </header>
       <div className="space-y-4 p-4">
         {delta.sections.length === 0 && (
-          <p className="text-sm italic text-slate-400">Delta sin secciones ADDED/MODIFIED/REMOVED.</p>
+          <p className="text-sm italic text-slate-400">{t('delta.noSections')}</p>
         )}
         {delta.sections.map((section, i) => (
           <div key={i} className="space-y-3">
             <div className="flex items-center gap-2">
               <DeltaBadge type={section.type} />
               <span className="text-xs text-slate-400">
-                {section.requirements.length} requisito{section.requirements.length === 1 ? '' : 's'}
+                {t('delta.requirementsCount', { count: section.requirements.length })}
               </span>
             </div>
             {section.requirements.length === 0 && (
-              <p className="text-xs italic text-slate-400">Sin requisitos.</p>
+              <p className="text-xs italic text-slate-400">{t('delta.noRequirements')}</p>
             )}
             {section.requirements.map((req, j) => (
               <RequirementCard key={j} requirement={req} />

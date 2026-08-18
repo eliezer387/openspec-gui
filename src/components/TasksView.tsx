@@ -1,9 +1,11 @@
 import { CheckCircle2, ChevronDown, ChevronRight, Circle } from 'lucide-react'
 import { useState } from 'react'
 import type { TaskDoc, TaskGroup, TaskItem } from '../types'
+import { useI18n } from '../i18n'
 import { Markdown } from './Markdown'
 
 export function TasksDoc({ tasks }: { tasks: TaskDoc }) {
+  const { t } = useI18n()
   const items = tasks.taskItems
   const done = items.filter((t) => t.checked).length
 
@@ -17,7 +19,7 @@ export function TasksDoc({ tasks }: { tasks: TaskDoc }) {
           />
         </div>
         <span className="shrink-0 text-sm text-slate-500 dark:text-slate-400">
-          {done}/{items.length} completadas
+          {t('tasks.completed', { done, total: items.length })}
         </span>
       </div>
 
@@ -28,7 +30,7 @@ export function TasksDoc({ tasks }: { tasks: TaskDoc }) {
       )}
 
       {items.length === 0 && (
-        <p className="text-sm italic text-slate-400">No hay tareas definidas.</p>
+        <p className="text-sm italic text-slate-400">{t('tasks.none')}</p>
       )}
 
       {tasks.groups.length > 0 && (
@@ -43,6 +45,7 @@ export function TasksDoc({ tasks }: { tasks: TaskDoc }) {
 }
 
 function TaskGroupBlock({ group, isLast }: { group: TaskGroup; isLast: boolean }) {
+  const { t } = useI18n()
   const [open, setOpen] = useState(true)
   const done = group.items.filter((t) => t.checked).length
   return (
@@ -54,7 +57,7 @@ function TaskGroupBlock({ group, isLast }: { group: TaskGroup; isLast: boolean }
       >
         {open ? <ChevronDown size={14} className="shrink-0 text-slate-400" /> : <ChevronRight size={14} className="shrink-0 text-slate-400" />}
         <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-          {group.heading || 'General'}
+          {group.heading || t('tasks.general')}
         </h3>
         <span className="ml-auto shrink-0 text-xs text-slate-400">
           {done}/{group.items.length}

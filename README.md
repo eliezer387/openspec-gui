@@ -14,7 +14,8 @@ Everything runs **entirely in your browser**: your spec files are read locally a
 - **Auto-refresh** — when a folder is opened via the file picker, the app watches it and reloads automatically when files change (great for spec-driven workflows).
 - **Full-text search** — search across specs, changes, and tasks from the sidebar.
 - **Dark mode** — automatic and manual theme toggle, persisted between sessions.
-- **Session persistence** — the last loaded repo and your selection are restored on reload.
+- **i18n** — the interface is available in Spanish and English; switch with the language toggle in the header (auto-detected from your browser on first visit, persisted afterwards).
+- **Session persistence** — the last loaded repo, your selection, theme, and language are restored on reload.
 
 ## Demo data
 
@@ -53,8 +54,7 @@ Then open the URL printed in the terminal (by default `http://localhost:5173`).
 3. Click **Auto-refresh** to toggle live reloading of the opened folder.
 4. Type in the search box to find specs, changes, or tasks.
 5. Use the theme toggle in the header to switch between light and dark mode.
-
-> **Note:** The interface is currently in Spanish.
+6. Use the language toggle in the header to switch between **Español** and **English**.
 
 ### Browser support for "Elegir carpeta"
 
@@ -91,6 +91,7 @@ npm run preview
 │   └── openspec/      # Demo OpenSpec repo (Acme Store)
 ├── src/
 │   ├── components/    # React UI components (Sidebar, SpecView, ChangeView, …)
+│   ├── i18n/          # Locale dictionaries (es/en) and translation context
 │   ├── lib/           # Parsing, loading, search, watching logic (+ unit tests)
 │   ├── state/         # React context providers (repo state, theme)
 │   ├── sample.ts      # Bundled demo data loader

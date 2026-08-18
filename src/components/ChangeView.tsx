@@ -1,17 +1,11 @@
 import { ClipboardList, FileText, GitBranch, PenTool } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Change, ChangeTab } from '../types'
+import { useI18n } from '../i18n'
 import { CopyButton } from './CopyButton'
 import { DeltaView } from './DeltaView'
 import { Markdown } from './Markdown'
 import { TasksDoc } from './TasksView'
-
-const TABS: { id: ChangeTab; label: string; icon: typeof FileText }[] = [
-  { id: 'proposal', label: 'Proposal', icon: FileText },
-  { id: 'design', label: 'Design', icon: PenTool },
-  { id: 'tasks', label: 'Tasks', icon: ClipboardList },
-  { id: 'deltas', label: 'Delta specs', icon: GitBranch },
-]
 
 export function ChangeView({
   change,
@@ -22,7 +16,19 @@ export function ChangeView({
   initialTab?: ChangeTab
   highlightDelta?: number
 }) {
+  const { t } = useI18n()
   const [tab, setTab] = useState<ChangeTab>(initialTab ?? 'proposal')
+
+  const TABS = useMemo(
+    () =>
+      [
+        { id: 'proposal', label: t('change.tab.proposal'), icon: FileText },
+        { id: 'design', label: t('change.tab.design'), icon: PenTool },
+        { id: 'tasks', label: t('change.tab.tasks'), icon: ClipboardList },
+        { id: 'deltas', label: t('change.tab.deltas'), icon: GitBranch },
+      ] as const,
+    [t],
+  )
 
   useEffect(() => {
     setTab(initialTab ?? 'proposal')
@@ -44,21 +50,21 @@ export function ChangeView({
         <div className="group mb-1 flex items-center gap-1.5">
           <div className="font-mono text-xs text-slate-400">{change.path}</div>
           <span className="opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
-            <CopyButton text={change.path} title="Copiar ruta" />
+            <CopyButton text={change.path} title={t('change.copyPath')} />
           </span>
         </div>
         <div className="group flex items-center gap-2">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{change.name}</h1>
           <span className="opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
-            <CopyButton text={change.name} title="Copiar nombre" />
+            <CopyButton text={change.name} title={t('copy.name')} />
           </span>
           {change.archiveDate ? (
             <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-950 dark:text-amber-300">
-              Archivado {change.archiveDate}
+              {t('change.archived', { date: change.archiveDate })}
             </span>
           ) : (
             <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:bg-sky-950 dark:text-sky-300">
-              Activo
+              {t('change.active')}
             </span>
           )}
         </div>
@@ -94,7 +100,7 @@ export function ChangeView({
               <Markdown source={change.proposal.body} />
             </div>
           ) : (
-            <EmptyArtifact label="Este change no tiene proposal" />
+            <EmptyArtifact label={t('change.emptyProposal')} />
           ))}
 
         {effectiveTab === 'design' &&
@@ -103,14 +109,14 @@ export function ChangeView({
               <Markdown source={change.design.body} />
             </div>
           ) : (
-            <EmptyArtifact label="Este change no tiene design" />
+            <EmptyArtifact label={t('change.emptyDesign')} />
           ))}
 
         {effectiveTab === 'tasks' &&
           (change.tasks ? (
             <TasksDoc tasks={change.tasks} />
           ) : (
-            <EmptyArtifact label="Este change no tiene tasks" />
+            <EmptyArtifact label={t('change.emptyTasks')} />
           ))}
 
         {effectiveTab === 'deltas' &&
@@ -121,7 +127,7 @@ export function ChangeView({
               ))}
             </div>
           ) : (
-            <EmptyArtifact label="Este change no tiene delta specs" />
+            <EmptyArtifact label={t('change.emptyDeltas')} />
           ))}
       </div>
     </div>

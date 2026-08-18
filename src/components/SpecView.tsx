@@ -1,5 +1,6 @@
 import { FileText, ListChecks } from 'lucide-react'
 import type { SpecFile } from '../types'
+import { useI18n } from '../i18n'
 import { Markdown } from './Markdown'
 import { RequirementCard } from './RequirementCard'
 
@@ -10,6 +11,7 @@ export function SpecView({
   spec: SpecFile
   highlightIndex?: number
 }) {
+  const { t } = useI18n()
   const purpose = spec.sections.find((s) => s.kind === 'purpose')
   const nfr = spec.sections.find((s) => s.kind === 'nfr')
   const acceptance = spec.sections.find((s) => s.kind === 'acceptance')
@@ -29,7 +31,7 @@ export function SpecView({
             {spec.capability}
           </span>
           <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-            {spec.requirements.length} requisitos
+            {t('spec.requirementsCount', { count: spec.requirements.length })}
           </span>
         </div>
       </header>
@@ -43,10 +45,10 @@ export function SpecView({
       <section className="space-y-4">
         <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-slate-100">
           <ListChecks size={18} className="text-sky-500" />
-          Requirements
+          {t('spec.requirements')}
         </h2>
         {spec.requirements.length === 0 && (
-          <p className="text-sm italic text-slate-400">Esta spec no define requisitos.</p>
+          <p className="text-sm italic text-slate-400">{t('spec.noRequirements')}</p>
         )}
         {spec.requirements.map((req, index) => (
           <RequirementCard
@@ -60,7 +62,7 @@ export function SpecView({
       {(nfr || acceptance || notes || other.length > 0) && (
         <section className="space-y-4">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Información adicional
+            {t('spec.additionalInfo')}
           </h2>
           {nfr && (
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
