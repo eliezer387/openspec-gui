@@ -4,6 +4,8 @@ A browser-based visualizer for [OpenSpec](https://openspec.dev) repositories. It
 
 Everything runs **entirely in your browser**: your spec files are read locally and never leave your machine. There is no server, no upload, and no account.
 
+**[Try the live app](https://eliezer387.github.io/openspec-gui/)**
+
 ## Features
 
 - **Visualize OpenSpec repos** — browse `project.md`, specs, active and archived changes, proposals, designs, task checklists, and spec deltas.
@@ -71,6 +73,16 @@ The optimized build is emitted to `dist/`. Preview it locally with:
 ```bash
 npm run preview
 ```
+
+## Deploy to GitHub Pages
+
+The repository includes a [GitHub Actions workflow](.github/workflows/deploy.yml) that builds the app and publishes it to GitHub Pages automatically on every push to `main`.
+
+1. Go to **Settings → Pages** in your repository.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Push to `main` (or run the workflow manually from the **Actions** tab).
+
+The site will be available at [https://eliezer387.github.io/openspec-gui/](https://eliezer387.github.io/openspec-gui/). The build uses `base: '/openspec-gui/'` in `vite.config.ts`, so assets are served from the correct sub-path.
 
 ## Available scripts
 
