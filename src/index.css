@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100;
+  font-family: var(--font-sans);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300 dark:bg-slate-700;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Markdown content styling */
+.md-content {
+  @apply text-sm leading-relaxed text-slate-700 dark:text-slate-300;
+}
+.md-content > :first-child {
+  margin-top: 0;
+}
+.md-content > :last-child {
+  margin-bottom: 0;
+}
+.md-content h1,
+.md-content h2,
+.md-content h3,
+.md-content h4 {
+  @apply font-semibold text-slate-900 dark:text-slate-100;
+}
+.md-content h1 {
+  @apply mb-3 mt-5 text-xl;
+}
+.md-content h2 {
+  @apply mb-2 mt-5 text-lg;
+}
+.md-content h3 {
+  @apply mb-2 mt-4 text-base;
+}
+.md-content h4 {
+  @apply mb-1 mt-3 text-sm;
+}
+.md-content p {
+  @apply my-2;
+}
+.md-content ul {
+  @apply my-2 list-disc space-y-1 pl-5;
+}
+.md-content ol {
+  @apply my-2 list-decimal space-y-1 pl-5;
+}
+.md-content li {
+  @apply my-0.5;
+}
+.md-content a {
+  @apply text-sky-600 underline hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300;
+}
+.md-content strong {
+  @apply font-semibold text-slate-900 dark:text-slate-100;
+}
+.md-content code {
+  @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] text-rose-600 dark:bg-slate-800 dark:text-rose-400;
+}
+.md-content pre {
+  @apply my-3 overflow-x-auto rounded-lg bg-slate-900 p-3 dark:bg-slate-800;
+}
+.md-content pre code {
+  @apply bg-transparent p-0 text-slate-100 dark:text-slate-100;
+}
+.md-content blockquote {
+  @apply my-2 border-l-4 border-slate-300 pl-3 italic text-slate-500 dark:border-slate-700 dark:text-slate-400;
+}
+.md-content table {
+  @apply my-3 w-full border-collapse text-sm;
+}
+.md-content th {
+  @apply border border-slate-300 bg-slate-100 px-2 py-1 text-left font-semibold dark:border-slate-700 dark:bg-slate-800;
+}
+.md-content td {
+  @apply border border-slate-300 px-2 py-1 dark:border-slate-700;
+}
+.md-content hr {
+  @apply my-4 border-slate-300 dark:border-slate-700;
+}
