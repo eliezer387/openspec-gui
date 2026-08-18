@@ -118,4 +118,4 @@ OpenSpec GUI is fully client-side. Spec files are read with the browser's file s
 
 ## License
 
-Private project. See the repository owner for usage terms.
+[MIT](LICENSE) © Eliezer
