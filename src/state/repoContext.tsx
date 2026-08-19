@@ -111,15 +111,10 @@ function validateSelection(repo: OpenSpecRepo, sel: Selection | null): Selection
 }
 
 export function RepoProvider({ children }: { children: ReactNode }) {
-  const [repo, setRepo] = useState<OpenSpecRepo | null>(() => {
-    const files = loadPersistedFiles()
-    return files ? buildRepo(files) : null
-  })
+  const [repo, setRepo] = useState<OpenSpecRepo | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [selection, setSelectionState] = useState<Selection | null>(() =>
-    repo ? validateSelection(repo, loadPersistedSelection()) : null,
-  )
+  const [selection, setSelectionState] = useState<Selection | null>(null)
   const [query, setQuery] = useState('')
   const [watching, setWatching] = useState(false)
   const [handle, setHandle] = useState<FileSystemDirectoryHandle | null>(null)
@@ -238,20 +233,30 @@ export function RepoProvider({ children }: { children: ReactNode }) {
     [applyFiles, stopWatch],
   )
 
-  // On boot: if a directory handle was persisted and the permission is still granted,
-  // restore the live folder and resume watching. Otherwise keep the localStorage snapshot.
+  // On boot: restore the last persisted repo snapshot first, then, if a
+  // directory handle was persisted and the permission is still granted,
+  // restore the live folder and resume watching. All browser-only reads
+  // happen after mount so the server-rendered shell always matches the
+  // initial client render.
   useEffect(() => {
     let cancelled = false
     void (async () => {
+      const files = loadPersistedFiles()
+      if (cancelled) return
+      if (files) {
+        applyFiles(files)
+        const persisted = loadPersistedSelection()
+        if (persisted) setSelectionState(validateSelection(buildRepo(files), persisted))
+      }
       const stored = await loadHandle()
       if (cancelled || !stored) return
       setHandle(stored)
       const permission = await queryReadPermission(stored)
       if (cancelled) return
       if (permission === 'granted') {
-        const files = await readDirectoryFiles(stored)
+        const live = await readDirectoryFiles(stored)
         if (cancelled) return
-        applyFiles(files)
+        applyFiles(live, { keepSelection: true })
         await startWatch(stored)
       } else {
         setReconnectNeeded(true)

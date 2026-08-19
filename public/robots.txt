@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eliezer387.github.io/openspec-gui/sitemap.xml

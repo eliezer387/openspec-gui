@@ -13,21 +13,24 @@ interface I18nState {
 
 const I18nContext = createContext<I18nState | null>(null)
 
-function initialLocale(): Locale {
-  if (typeof window === 'undefined') return 'es'
-  const stored = window.localStorage.getItem(STORAGE_KEY)
-  if (stored === 'es' || stored === 'en') return stored
-  const lang = (navigator.language ?? '').toLowerCase()
-  if (lang.startsWith('es')) return 'es'
-  if (lang.startsWith('en')) return 'en'
-  return 'es'
-}
-
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(initialLocale)
+  const [locale, setLocaleState] = useState<Locale>('es')
   const dict = messages[locale]
 
   useEffect(() => {
+    if (typeof window === 'undefined') return
+    const stored = window.localStorage.getItem(STORAGE_KEY)
+    if (stored === 'es' || stored === 'en') {
+      setLocaleState(stored)
+      return
+    }
+    const lang = (navigator.language ?? '').toLowerCase()
+    setLocaleState(lang.startsWith('en') ? 'en' : 'es')
+  }, [])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    document.documentElement.lang = locale
     window.localStorage.setItem(STORAGE_KEY, locale)
   }, [locale])
 

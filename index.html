@@ -1,10 +1,60 @@
 <!doctype html>
-<html lang="en" class="h-full">
+<html lang="es" class="h-full">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OpenSpec GUI</title>
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0284c7" />
+    <title>OpenSpec GUI — Visualiza tu repositorio OpenSpec en el navegador</title>
+    <meta
+      name="description"
+      content="OpenSpec GUI is a browser-based visualizer for OpenSpec repositories. Render your openspec/ folder — project context, capability specs, change proposals, tasks, and spec deltas — as an interactive interface. Everything runs locally, nothing is uploaded."
+    />
+    <link rel="canonical" href="https://eliezer387.github.io/openspec-gui/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenSpec GUI" />
+    <meta property="og:title" content="OpenSpec GUI — Visualize OpenSpec repositories in your browser" />
+    <meta
+      property="og:description"
+      content="Render your openspec/ folder — project context, capability specs, change proposals, tasks, and spec deltas — as an interactive, navigable interface. Fully client-side and private."
+    />
+    <meta property="og:url" content="https://eliezer387.github.io/openspec-gui/" />
+    <meta property="og:image" content="https://eliezer387.github.io/openspec-gui/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OpenSpec GUI — Visualize OpenSpec repositories in your browser" />
+    <meta
+      name="twitter:description"
+      content="Render your openspec/ folder as an interactive, navigable interface. Fully client-side and private."
+    />
+    <meta name="twitter:image" content="https://eliezer387.github.io/openspec-gui/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "OpenSpec GUI",
+        "url": "https://eliezer387.github.io/openspec-gui/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "description": "Browser-based visualizer for OpenSpec repositories. Reads your openspec/ folder entirely in the browser and renders specs, change proposals, tasks, and spec deltas as an interactive interface.",
+        "inLanguage": ["es", "en"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('openspec-gui-theme')
+          var dark =
+            stored === 'dark' ||
+            (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) {
+            document.documentElement.classList.add('dark')
+            document.documentElement.style.colorScheme = 'dark'
+          }
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body class="h-full">
     <div id="root" class="h-full"></div>

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite-react-ssg build",
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",
@@ -34,6 +34,7 @@
     "typescript-eslint": "^8.35.1",
     "typescript-eslint-language-service": "^5.0.5",
     "vite": "^6.3.5",
+    "vite-react-ssg": "^0.9.2",
     "vitest": "^3.1.4"
   },
   "allowScripts": {
