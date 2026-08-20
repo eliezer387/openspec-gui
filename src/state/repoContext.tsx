@@ -5,6 +5,7 @@ import {
   buildRepo,
   loadFromDataTransfer,
   loadFromDirectoryPicker,
+  loadFromFileList,
   readDirectoryFiles,
 } from '../lib/loader'
 import type { TextFile } from '../lib/loader'
@@ -34,6 +35,7 @@ interface RepoState {
   setQuery: (q: string) => void
   loadTextFiles: (files: TextFile[]) => void
   loadFromPicker: () => Promise<void>
+  loadFromFileInput: (files: FileList) => Promise<void>
   loadFromDrop: (dt: DataTransfer) => Promise<void>
   toggleWatching: () => Promise<void>
   reconnectToFolder: () => Promise<void>
@@ -216,6 +218,23 @@ export function RepoProvider({ children }: { children: ReactNode }) {
     }
   }, [applyFiles, startWatch])
 
+  const loadFromFileInput = useCallback(
+    async (files: FileList) => {
+      setLoading(true)
+      setError(null)
+      stopWatch()
+      try {
+        const { files: textFiles } = await loadFromFileList(files)
+        applyFiles(textFiles)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err))
+      } finally {
+        setLoading(false)
+      }
+    },
+    [applyFiles, stopWatch],
+  )
+
   const loadFromDrop = useCallback(
     async (dt: DataTransfer) => {
       setLoading(true)
@@ -290,6 +309,7 @@ export function RepoProvider({ children }: { children: ReactNode }) {
     setQuery,
     loadTextFiles,
     loadFromPicker,
+    loadFromFileInput,
     loadFromDrop,
     toggleWatching,
     reconnectToFolder,

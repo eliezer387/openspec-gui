@@ -101,6 +101,22 @@ export function supportsDirectoryPicker(): boolean {
   return typeof window !== 'undefined' && 'showDirectoryPicker' in window
 }
 
+export async function loadFromFileList(files: FileList): Promise<{
+  repo: OpenSpecRepo
+  files: TextFile[]
+}> {
+  const textFiles = await Promise.all(
+    Array.from(files)
+      .filter((file) => /\.md$/i.test(file.name))
+      .map(async (file) => ({
+        path: file.webkitRelativePath || file.name,
+        name: file.name,
+        content: await file.text(),
+      })),
+  )
+  return { repo: buildRepo(textFiles), files: textFiles }
+}
+
 export async function loadFromDirectoryPicker(): Promise<{
   repo: OpenSpecRepo
   files: TextFile[]

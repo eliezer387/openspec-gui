@@ -20,3 +20,7 @@ interface Window {
     mode?: 'read' | 'readwrite'
   }): Promise<FileSystemDirectoryHandle>
 }
+
+interface File {
+  readonly webkitRelativePath: string
+}

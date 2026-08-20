@@ -27,12 +27,23 @@ export default function App() {
     setSelection,
     setQuery,
     loadFromPicker,
+    loadFromFileInput,
     loadFromDrop,
     toggleWatching,
     reconnectToFolder,
   } = useRepo()
   const [dragging, setDragging] = useState(false)
   const dragDepth = useRef(0)
+  const folderInputRef = useRef<HTMLInputElement>(null)
+  const canUseNativePicker = supportsDirectoryPicker()
+
+  const chooseFolder = useCallback(() => {
+    if (canUseNativePicker) {
+      void loadFromPicker()
+    } else {
+      folderInputRef.current?.click()
+    }
+  }, [canUseNativePicker, loadFromPicker])
 
   useEffect(() => {
     if (repo) return
@@ -188,18 +199,29 @@ export default function App() {
           </button>
           <button
             type="button"
-            onClick={() => void loadFromPicker()}
-            disabled={!supportsDirectoryPicker()}
+            onClick={chooseFolder}
             title={
-              supportsDirectoryPicker()
+              canUseNativePicker
                 ? t('app.pick.openspec')
-                : t('app.pick.unsupported')
+                : t('app.pick.openspec')
             }
-            className="flex items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-sky-500"
           >
             <FolderOpen size={15} />
             {t('app.pick.label')}
           </button>
+          <input
+            ref={(input) => {
+              folderInputRef.current = input
+              if (input) input.setAttribute('webkitdirectory', '')
+            }}
+            type="file"
+            className="hidden"
+            onChange={(event) => {
+              if (event.target.files?.length) void loadFromFileInput(event.target.files)
+              event.target.value = ''
+            }}
+          />
           <LanguageToggle />
           <ThemeToggle />
         </div>
